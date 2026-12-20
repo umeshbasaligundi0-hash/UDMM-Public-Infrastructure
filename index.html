@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unified Digital Monitor and Maintenance — report and track public infrastructure issues.">
+  <title>UDMM — Public Infrastructure Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="UDMM home">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-name">UDMM</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-section="home">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/></svg>
+          Home
+        </a>
+        <a href="#map" class="nav-link" data-section="map">
+          <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>
+          Map
+        </a>
+        <a href="#report" class="nav-link" data-section="report">
+          <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-12v6m-3-3h6"/></svg>
+          Report
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="language-button" id="languageButton" aria-label="Change language">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>EN</span>
+        </button>
+        <button class="sign-in-button" id="signInButton">
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 9a7 7 0 0 0-14 0"/></svg>
+          Sign In
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker"><i></i> Public infrastructure service portal</span>
+          <h1>Report. Track.<br><em>Resolve.</em></h1>
+          <p>Help improve your neighborhood by reporting public infrastructure issues. We connect citizens, field teams, and authorities in one unified platform.</p>
+          <div class="hero-actions">
+            <button class="primary-button" data-scroll="report">
+              <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-12v6m-3-3h6"/></svg>
+              Report an Issue
+            </button>
+            <button class="secondary-button" data-scroll="map">
+              <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>
+              Explore the Map
+            </button>
+          </div>
+          <div class="trust-row">
+            <div class="avatar-stack"><span>AK</span><span>RS</span><span>VN</span></div>
+            <p><strong>12,480+</strong> issues reported by citizens</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-grid"></div>
+          <div class="status-card status-card-top">
+            <span class="status-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+            <div><small>Issue status</small><strong>Resolved</strong></div>
+          </div>
+          <div class="city-illustration">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="road"></div>
+            <div class="building building-a"><i></i><i></i><i></i></div>
+            <div class="building building-b"><i></i><i></i><i></i></div>
+            <div class="building building-c"><i></i><i></i></div>
+            <div class="tree tree-a"><i></i></div>
+            <div class="tree tree-b"><i></i></div>
+            <div class="lamp lamp-a"></div>
+            <div class="lamp lamp-b"></div>
+            <div class="pin pin-a"><span>!</span></div>
+            <div class="pin pin-b"><span>✓</span></div>
+          </div>
+          <div class="status-card status-card-bottom">
+            <span class="status-icon orange"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v6m0 3h.01"/></svg></span>
+            <div><small>Field team</small><strong>On the way</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Platform statistics">
+        <div><strong>12,480</strong><span>Issues reported</span></div>
+        <div><strong>9,326</strong><span>Issues resolved</span></div>
+        <div><strong>74%</strong><span>Resolution rate</span></div>
+        <div><strong>18 hrs</strong><span>Average response</span></div>
+      </section>
+
+      <section class="section report-section" id="report">
+        <div class="section-heading">
+          <span>Report an issue</span>
+          <h2>Tell us what needs attention</h2>
+          <p>Submit a photo and location. Our team will verify and route the issue to the right department.</p>
+        </div>
+
+        <div class="report-layout">
+          <form class="report-form" id="reportForm">
+            <div class="form-title">
+              <div><strong>New issue report</strong><span>Fields marked * are required</span></div>
+              <span class="step-badge">01</span>
+            </div>
+
+            <label class="upload-zone" id="uploadZone">
+              <input type="file" id="photoInput" accept="image/*" hidden>
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 2-2 5 5M7 7h.01M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+              </span>
+              <strong id="uploadTitle">Upload a clear photo</strong>
+              <small>JPEG, PNG or HEIC · Maximum 10 MB</small>
+              <span class="upload-button">Choose photo</span>
+            </label>
+
+            <div class="form-grid">
+              <label>Issue category *
+                <select required id="category">
+                  <option value="">Select category</option>
+                  <option>Road & pavement</option>
+                  <option>Street lighting</option>
+                  <option>Water & sanitation</option>
+                  <option>Drainage</option>
+                  <option>Public property</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Ward / area *
+                <input required id="ward" placeholder="e.g. Ward 10">
+              </label>
+            </div>
+
+            <label>Description *
+              <textarea required id="description" rows="4" placeholder="Describe the issue, its size, and any immediate risks..."></textarea>
+            </label>
+
+            <div class="location-field">
+              <div>
+                <span class="location-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Zm-8 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></span>
+                <div><strong id="locationTitle">Location not added</strong><small id="locationText">Use your current location for accurate routing.</small></div>
+              </div>
+              <button type="button" id="locationButton">Use my location</button>
+            </div>
+
+            <button type="submit" class="submit-button">
+              Submit report
+              <svg viewBox="0 0 24 24"><path d="m5 12 14 0m-6-6 6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <aside class="report-aside">
+            <div class="aside-card process-card">
+              <span class="aside-kicker">How it works</span>
+              <h3>From report to resolution</h3>
+              <ol>
+                <li><span>1</span><div><strong>Submit your report</strong><small>Add photo, category, and location.</small></div></li>
+                <li><span>2</span><div><strong>We verify the issue</strong><small>The right department reviews it.</small></div></li>
+                <li><span>3</span><div><strong>Track progress</strong><small>Follow status updates in real time.</small></div></li>
+              </ol>
+            </div>
+            <div class="aside-card help-card">
+              <span class="help-icon"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-12v6m0 3h.01"/></svg></span>
+              <div><strong>Emergency situation?</strong><p>For immediate danger, contact your local emergency services.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map">
+        <div class="section-heading inline-heading">
+          <div><span>Live issue map</span><h2>See what’s happening nearby</h2></div>
+          <button class="text-button" id="refreshMap">Refresh map <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+        </div>
+        <div class="map-panel">
+          <div class="map-canvas">
+            <div class="map-roads"></div>
+            <span class="map-area area-a">North Ward</span>
+            <span class="map-area area-b">Central District</span>
+            <span class="map-area area-c">Riverside</span>
+            <button class="map-marker orange marker-a" data-report="Pothole reported on Market Road"><span>!</span></button>
+            <button class="map-marker green marker-b" data-report="Streetlight repaired near Park Gate"><span>✓</span></button>
+            <button class="map-marker orange marker-c" data-report="Drainage blockage at Lake Avenue"><span>!</span></button>
+            <button class="map-marker blue marker-d" data-report="Inspection scheduled for Civic Center"><span>i</span></button>
+            <div class="map-popup" id="mapPopup"><strong>Public issue report</strong><span>Select a marker to view details</span></div>
+          </div>
+          <div class="map-feed">
+            <div class="feed-head"><strong>Recent reports</strong><span><i></i> Live</span></div>
+            <button class="feed-item">
+              <span class="feed-icon orange">!</span>
+              <span><strong>Pothole on Market Road</strong><small>Road & pavement · 12 min ago</small></span>
+              <i>Open</i>
+            </button>
+            <button class="feed-item">
+              <span class="feed-icon green">✓</span>
+              <span><strong>Streetlight repaired</strong><small>Street lighting · 38 min ago</small></span>
+              <i class="resolved">Resolved</i>
+            </button>
+            <button class="feed-item">
+              <span class="feed-icon orange">!</span>
+              <span><strong>Drain blocked</strong><small>Drainage · 1 hr ago</small></span>
+              <i>Open</i>
+            </button>
+            <button class="feed-item">
+              <span class="feed-icon blue">i</span>
+              <span><strong>Inspection scheduled</strong><small>Public property · 2 hrs ago</small></span>
+              <i class="progress">In progress</i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#"><span class="brand-mark"><span></span></span><span class="brand-name">UDMM</span></a>
+      <p>Unified Digital Monitor and Maintenance Platform</p>
+      <span>Public infrastructure, made visible.</span>
+    </footer>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#home" class="active" data-section="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/></svg><span>Home</span></a>
+      <a href="#map" data-section="map"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>Map</span></a>
+      <a href="#report" class="report-nav" data-section="report"><span><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-12v6m-3-3h6"/></svg></span><b>Report</b></a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✓</span><div><strong>Report submitted</strong><small>We’ve added it to the review queue.</small></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 9a7 7 0 0 0-14 0"/></svg></span>
+      <h2 id="modalTitle">Citizen sign in</h2>
+      <p>Sign in to track your reports and receive resolution updates.</p>
+      <button class="google-button" id="googleSignIn"><span>G</span>Continue with Google</button>
+      <small>By continuing, you agree to the platform terms of use.</small>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
