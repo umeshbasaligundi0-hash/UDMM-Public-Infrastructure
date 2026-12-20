@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -130,10 +132,11 @@
               <label>Issue category *
                 <select required id="category">
                   <option value="">Select category</option>
-                  <option>Road & pavement</option>
-                  <option>Street lighting</option>
-                  <option>Water & sanitation</option>
-                  <option>Drainage</option>
+                  <option>Road damage</option>
+                  <option>Streetlight problems</option>
+                  <option>Water supply</option>
+                  <option>Drainage problems</option>
+                  <option>Garbage collection</option>
                   <option>Public property</option>
                   <option>Other</option>
                 </select>
@@ -152,8 +155,13 @@
                 <span class="location-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Zm-8 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></span>
                 <div><strong id="locationTitle">Location not added</strong><small id="locationText">Use your current location for accurate routing.</small></div>
               </div>
-              <button type="button" id="locationButton">Use my location</button>
+              <div class="location-actions">
+                <button type="button" id="locationButton">Use my location</button>
+                <button type="button" id="pickMapLocation">Pick on map</button>
+              </div>
             </div>
+            <input type="hidden" id="reportLatitude">
+            <input type="hidden" id="reportLongitude">
 
             <button type="submit" class="submit-button">
               Submit report
@@ -182,43 +190,55 @@
       <section class="section map-section" id="map">
         <div class="section-heading inline-heading">
           <div><span>Live issue map</span><h2>See what’s happening nearby</h2></div>
-          <button class="text-button" id="refreshMap">Refresh map <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+          <button class="text-button" id="refreshMap">Return to full map <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
         </div>
+
+        <div class="map-toolbar">
+          <form class="map-search" id="mapSearchForm">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="mapSearch" type="search" placeholder="Search an area or address in Bengaluru">
+            <button type="submit">Search</button>
+          </form>
+          <button class="map-tool-button" id="locateMe">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+            Locate Me
+          </button>
+          <button class="map-tool-button" id="fullMapButton">Full Map View</button>
+        </div>
+
+        <div class="filter-bar" aria-label="Complaint filters">
+          <span>Filter:</span>
+          <button class="filter-button active" data-filter="all">All complaints</button>
+          <button class="filter-button" data-filter="Road damage">Road damage</button>
+          <button class="filter-button" data-filter="Streetlight problems">Streetlight</button>
+          <button class="filter-button" data-filter="Drainage problems">Drainage</button>
+          <button class="filter-button" data-filter="Water supply">Water supply</button>
+          <button class="filter-button" data-filter="Garbage collection">Garbage</button>
+          <button class="filter-button" data-filter="Pending">Pending</button>
+          <button class="filter-button" data-filter="In progress">In progress</button>
+          <button class="filter-button" data-filter="Resolved">Resolved</button>
+        </div>
+
+        <div class="map-selection-message" id="mapSelectionMessage" hidden>
+          Click any point on the map to set the complaint location.
+          <button type="button" id="cancelMapSelection">Cancel</button>
+        </div>
+
         <div class="map-panel">
-          <div class="map-canvas">
-            <div class="map-roads"></div>
-            <span class="map-area area-a">North Ward</span>
-            <span class="map-area area-b">Central District</span>
-            <span class="map-area area-c">Riverside</span>
-            <button class="map-marker orange marker-a" data-report="Pothole reported on Market Road"><span>!</span></button>
-            <button class="map-marker green marker-b" data-report="Streetlight repaired near Park Gate"><span>✓</span></button>
-            <button class="map-marker orange marker-c" data-report="Drainage blockage at Lake Avenue"><span>!</span></button>
-            <button class="map-marker blue marker-d" data-report="Inspection scheduled for Civic Center"><span>i</span></button>
-            <div class="map-popup" id="mapPopup"><strong>Public issue report</strong><span>Select a marker to view details</span></div>
-          </div>
+          <div class="map-canvas" id="leafletMap" aria-label="Interactive complaint map"></div>
           <div class="map-feed">
-            <div class="feed-head"><strong>Recent reports</strong><span><i></i> Live</span></div>
-            <button class="feed-item">
-              <span class="feed-icon orange">!</span>
-              <span><strong>Pothole on Market Road</strong><small>Road & pavement · 12 min ago</small></span>
-              <i>Open</i>
-            </button>
-            <button class="feed-item">
-              <span class="feed-icon green">✓</span>
-              <span><strong>Streetlight repaired</strong><small>Street lighting · 38 min ago</small></span>
-              <i class="resolved">Resolved</i>
-            </button>
-            <button class="feed-item">
-              <span class="feed-icon orange">!</span>
-              <span><strong>Drain blocked</strong><small>Drainage · 1 hr ago</small></span>
-              <i>Open</i>
-            </button>
-            <button class="feed-item">
-              <span class="feed-icon blue">i</span>
-              <span><strong>Inspection scheduled</strong><small>Public property · 2 hrs ago</small></span>
-              <i class="progress">In progress</i>
-            </button>
+            <div class="feed-head"><strong>Recent complaints</strong><span><i></i> Live</span></div>
+            <div id="recentComplaints"></div>
+            <p class="sample-note">Sample complaint data is shown for demonstration. No real incident locations are represented.</p>
           </div>
+        </div>
+
+        <div class="map-legend">
+          <strong>Marker legend</strong>
+          <span><i class="legend-dot orange"></i> Newly reported</span>
+          <span><i class="legend-dot blue"></i> In progress</span>
+          <span><i class="legend-dot green"></i> Resolved</span>
+          <span><i class="legend-dot red"></i> High priority</span>
         </div>
       </section>
     </main>
@@ -251,6 +271,8 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
 </body>
 </html>
